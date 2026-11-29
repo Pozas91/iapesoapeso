@@ -1,0 +1,133 @@
+[
+  {
+    "from": "cliente",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "initialize",
+      "params": {
+        "protocolVersion": "2025-06-18",
+        "capabilities": {},
+        "clientInfo": {
+          "name": "demo",
+          "version": "1.0"
+        }
+      }
+    }
+  },
+  {
+    "from": "servidor",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "capabilities": {
+          "prompts": {
+            "listChanged": false
+          },
+          "resources": {
+            "listChanged": false,
+            "subscribe": false
+          },
+          "tools": {
+            "listChanged": false
+          }
+        },
+        "protocolVersion": "2025-06-18",
+        "serverInfo": {
+          "name": "tiempo",
+          "version": ""
+        }
+      }
+    }
+  },
+  {
+    "from": "cliente",
+    "message": {
+      "jsonrpc": "2.0",
+      "method": "notifications/initialized"
+    }
+  },
+  {
+    "from": "cliente",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/list"
+    }
+  },
+  {
+    "from": "servidor",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "tools": [
+          {
+            "description": "Devuelve la temperatura y el estado del cielo ahora mismo en una ciudad.",
+            "inputSchema": {
+              "properties": {
+                "ciudad": {
+                  "title": "Ciudad",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ciudad"
+              ],
+              "type": "object",
+              "title": "tiempoArguments"
+            },
+            "name": "tiempo",
+            "outputSchema": {
+              "properties": {
+                "result": {
+                  "title": "Result",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "type": "object",
+              "title": "tiempoOutput"
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "from": "cliente",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "tiempo",
+        "arguments": {
+          "ciudad": "Madrid"
+        }
+      }
+    }
+  },
+  {
+    "from": "servidor",
+    "message": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "text": "Madrid: 15.1 °C, lluvia débil",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "result": "Madrid: 15.1 °C, lluvia débil"
+        }
+      }
+    }
+  }
+]
