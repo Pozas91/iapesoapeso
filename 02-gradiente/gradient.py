@@ -165,3 +165,6 @@ if __name__ == "__main__":
     for name, curvature in (("steep", steep), ("flat", flat)):
         factor = 1 - 0.05 * curvature
         print(f"  {name}: each step keeps {factor:.3f} of what is left (erases {1 - factor:.1%})")
+    for k in (1, 2, 10, 100):
+        left = {name: (1 - 0.05 * c) ** k for name, c in (("steep", steep), ("flat", flat))}
+        print(f"  after {k:>3} steps, left: steep {left['steep']:.1%}, flat {left['flat']:.1%}")

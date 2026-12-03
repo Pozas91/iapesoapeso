@@ -5,6 +5,8 @@ Run `python backprop.py` to see the video's hand calculation and the training.
 """
 
 import math
+import random
+from collections import Counter
 
 X = [(0, 0), (0, 1), (1, 0), (1, 1)]
 Y = [0, 1, 1, 0]
@@ -86,6 +88,31 @@ def train(p, eta=1.0, epochs=20000, tolerance=0.1, checkpoints=()):
     return p, None, history
 
 
+GATES = {
+    (0, 1, 1, 1): "OR",
+    (0, 0, 0, 1): "AND",
+    (1, 1, 1, 0): "NAND",
+    (1, 0, 0, 0): "NOR",
+    (0, 1, 1, 0): "XOR",
+    (1, 0, 0, 1): "XNOR",
+    (0, 0, 1, 0): "x1 and not x2",
+    (0, 1, 0, 0): "x2 and not x1",
+    (1, 0, 1, 1): "x1 or not x2",
+    (1, 1, 0, 1): "x2 or not x1",
+    (0, 0, 1, 1): "x1",
+    (0, 1, 0, 1): "x2",
+    (1, 1, 0, 0): "not x1",
+    (1, 0, 1, 0): "not x2",
+    (0, 0, 0, 0): "always 0",
+    (1, 1, 1, 1): "always 1",
+}
+
+
+def gate(p, unit):
+    """Logic gate a hidden neuron computes once trained (its output rounded to 0 or 1)."""
+    return GATES[tuple(int(forward(p, x)[unit] > 0.5) for x in X)]
+
+
 def table(p):
     for x, y in zip(X, Y):
         a = forward(p, x)
@@ -139,9 +166,36 @@ if __name__ == "__main__":
     print(f"  Solved in {epochs} epochs")
     table(final)
     print("  Final weights:", {k: round(v, 2) for k, v in final.items()})
+    # The output neuron reads the hidden ones term by term: v1*h1 + v2*h2 + c
+    for x in X:
+        a = forward(final, x)
+        t1, t2 = final["v1"] * a["h1"], final["v2"] * a["h2"]
+        print(f"  {x}: v1*h1 = {t1:+.2f}  v2*h2 = {t2:+.2f}  c = {final['c']:+.2f}  zs = {a['zs']:+.2f}")
+    # One decimal for the sum said out loud (Short 24): every rounded term still adds up to the rounded zs
+    a = forward(final, (1, 1))
+    t1, t2 = final["v1"] * a["h1"], final["v2"] * a["h2"]
+    print(
+        f"  (1, 1) to one decimal: v1 {final['v1']:.1f}, v2 {final['v2']:.1f} x h2 {a['h2']:.2f} = {t2:.1f}, c {final['c']:.1f}:"
+        f" {t1:.1f} {t2:+.1f} {final['c']:+.1f} = {a['zs']:+.1f}"
+    )
 
     print("\n== Equal weights: the symmetry never breaks ==")
     equal = dict.fromkeys(INITIAL, 0.5)
     final_eq, epochs_eq, _ = train(equal, eta=1.0)
     print(f"  Solved? {epochs_eq}")
     table(final_eq)
+
+    print("\n== Other initial weights, other gates (20 random starts, one decimal in [-1, 1]) ==")
+    found = Counter()
+    for seed in range(20):
+        rnd = random.Random(seed)
+        start = {k: round(rnd.uniform(-1, 1), 1) for k in INITIAL}
+        trained, solved, _ = train(start, eta=1.0)
+        if solved is None:
+            print(f"  seed {seed:>2}: not solved in 20000 epochs")
+            continue
+        pair = tuple(sorted((gate(trained, "h1"), gate(trained, "h2"))))
+        found[pair] += 1
+        print(f"  seed {seed:>2}: solved in {solved:>4} epochs, hidden gates {pair[0]} + {pair[1]}")
+    for pair, n in found.most_common():
+        print(f"  {n} x {pair[0]} + {pair[1]}")
