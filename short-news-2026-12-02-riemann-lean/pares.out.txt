@@ -1,0 +1,7 @@
+MathlibDemo.lean:10:2
+Type mismatch
+  Eq.symm (Nat.mul_add 2 m n)
+has type
+  2 * m + 2 * n = 2 * (m + n)
+but is expected to have type
+  2 * m + 2 * n = 2 * (m + n + 1)
