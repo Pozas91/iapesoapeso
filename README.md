@@ -13,6 +13,7 @@ aparece en pantalla. Ejecútalo, cambia los números y mira qué pasa.
 | 06 · 06 · Regresión logística: la neurona que da probabilidades | [`06-regresion-logistica`](06-regresion-logistica) |
 | 07 · 07 · La campana de Gauss: media, varianza y por qué casi todo acaba en campana | [`07-campana`](07-campana) |
 | 08 · Inicialización de pesos: por qué una red de 50 capas no aprende nada | [`08-inicializacion`](08-inicializacion) |
+| sh · La mejor forma de que una IA use herramientas es que escriba un programa | [`short-app03-1-code-mode`](short-app03-1-code-mode) |
 | sh · Una demostración de 17 millones de líneas que nadie ha leído, y por qué se puede confiar en ella | [`short-news-2026-12-02-riemann-lean`](short-news-2026-12-02-riemann-lean) |
 | sh · Si ya existen las APIs, ¿para qué hace falta MCP? | [`short-app02-1-mcp`](short-app02-1-mcp) |
 | sh · Cómo usa herramientas una IA que solo sabe escribir texto | [`short-app01-1-react`](short-app01-1-react) |
