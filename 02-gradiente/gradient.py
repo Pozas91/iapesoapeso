@@ -156,6 +156,10 @@ if __name__ == "__main__":
     print("  initial MSE:", mse(0, 0), "-- initial gradient:", gradient(0, 0))
     residuals, weighted = gradient_sums(0, 0)
     print(f"  residuals {residuals}, sum {sum(residuals)}; times hours {weighted}, sum {sum(weighted)}")
+    # The initial MSE worked term by term, and why the sign of a residual does not matter once squared.
+    squares = [r**2 for r in residuals]
+    print(f"  squared residuals {squares}, sum {sum(squares)}, / {len(squares)} = {sum(squares) / len(squares)}")
+    print(f"  (-3)**2 = {(-3) ** 2}, 3**2 = {3**2}")
     descent(0.05, 400)
     print(f"  within 0.01 of m = 2, n = 1.5 after {steps_to_optimum()} steps")
 
