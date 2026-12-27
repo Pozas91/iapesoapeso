@@ -21,11 +21,11 @@ python lazarillo_case.py
   e abunda más que la x ya divide la duda a la mitad.
 - **Mirando la letra anterior** (el modelo del vídeo), sobre el mismo texto que contó: pérdida 2,136 y
   perplejidad e^2,136 = 8,47.
-- **Sobre el texto nuevo, la perplejidad es infinita.** En el Tratado Segundo hay 44 letras que
-  siguen a una pareja que el Tratado Primero nunca tuvo, 29 parejas distintas; las que más se repiten
-  son «bd» (4 veces), «ex», «uo», «íc» y «lb» (3 cada una). Basta una sola probabilidad cero para que
-  menos su logaritmo sea infinito y arruine la media de 20.526 letras. En el vídeo era un ejemplo
-  inventado; con texto real ocurre en el primer intento.
+- **Sobre el texto nuevo, la perplejidad es infinita.** En el Tratado Segundo hay 44 letras que forman
+  con la anterior una pareja que el Tratado Primero nunca tuvo, 29 parejas distintas; las que más se
+  repiten son «bd» (4 veces), «ex», «uo», «íc» y «lb» (3 cada una). Basta una sola probabilidad cero
+  para que menos su logaritmo sea infinito y arruine la media de 20.526 letras. En el vídeo era un
+  ejemplo inventado; con texto real ocurre en el primer intento.
 - **Suavizado sumando uno:** se cuenta como si cada pareja posible se hubiera visto una vez más de las
   reales. Después de la q hubo 303 letras, y las 303 fueron u: P(u | q) = (303 + 1) / (303 + 32) =
   0,9075, y P(a | q) = (0 + 1) / (303 + 32) = 0,0030, pequeña pero ya no cero. En el texto nuevo:
