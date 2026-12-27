@@ -45,9 +45,9 @@ python iris_norm_case.py
   capas, entrada estandarizada y la regla de He no fallaba ninguna flor. Con 50 capas, la mejor de las
   5 falla 16 y otra falla 100: es la degradación del vídeo, ahora con datos reales.
 - **Cada pieza sola falla igual que en XOR.** La normalización deja la última capa en tamaño 1, pero
-  el gradiente de la primera capa nace en miles y ninguna red aprende: alguna falla más de 100, peor
-  que decir siempre la misma especie. La conexión residual sola hace crecer la señal hasta cientos de
-  miles de millones, y explotan todas las redes.
+  el gradiente de la primera capa nace en miles y ninguna red aprende bien: la mejor falla 62 de 150,
+  y varias fallan más de 100, peor que decir siempre la misma especie. La conexión residual sola hace
+  crecer la señal hasta cientos de miles de millones, y explotan todas las redes.
 - **Juntas, las 50 capas aprenden**: con la entrada estandarizada, las 5 redes sin un fallo.
 - **Y aguantan las unidades de la entrada.** En los ejercicios del vídeo 08, con 20 capas y la entrada
   en centímetros, 3 de las 5 redes explotaban con este mismo η = 0,05. Ahora, con 50 capas, ninguna
